@@ -1,89 +1,263 @@
-Sylvia Lucero
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Log in</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up and Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 30px 15px;
+        }
+
+        .container {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+            width: 100%;
+            max-width: 850px;
+        }
+
+        .card {
+            background: white;
+            width: 380px;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            color: #5541a8;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            color: #333;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 18px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #764ba2;
+            box-shadow: 0 0 5px rgba(118,75,162,0.4);
+        }
+
+        .show-password {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 13px;
+            color: #555;
+            margin: -7px 0 18px;
+        }
+
+        .show-password input {
+            width: auto;
+            margin: 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            opacity: 0.85;
+            transform: translateY(-2px);
+        }
+
+        .message {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .message span {
+            color: #764ba2;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                width: 100%;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    <form id="form">
-        <h2>Sign Up</h2>
-        <table>
-            <tr>
-                <td>Name</td>
-                <td><input type="text" id="txt_Name"></td>
-            </tr>
-            <tr>
-                <td>Username</td>
-                <td><input type="text" id="txt_Username"></td>
-            </tr>
-            <tr>
-                <td>Password:</td>
-                <td><input type="password" id="txt_Password"></td>
-            </tr>
-            <tr>
-                <td><button type="button" onclick="signup()">SIGN UP</button></td>
-            </tr>
-        </table>
 
-        <h2>Log In</h2>
-        <table>
-            <tr>
-                <td>Username</td>
-                <td><input type="text" id="txt_login_username"></td>
-            </tr>
-            <tr>
-                <td>Password:</td>
-                <td><input type="password" id="txt_login_password"></td>
-            </tr>
-            <tr>
-                <td><button type="button" onclick="login()">LOG IN</button></td>
-            </tr>
-        </table>
-    </form>
-    
-    <script>
-        let users = []; // Array to store user data
+<div class="container">
 
-        function signup() {
-            const name = document.getElementById("txt_Name").value;
-            const username = document.getElementById("txt_Username").value;
-            const password = document.getElementById("txt_Password").value;
+    <!-- SIGN UP FORM -->
+    <div class="card">
+        <h2>Create Account</h2>
+        <p class="subtitle">Sign up to get started!</p>
 
-            if (username !== "" && password !== "" && name !== "") {
-                // Check if the username already exists
-                const existingUser  = users.find(user => user.username === username);
-                if (existingUser ) {
-                    alert("Username already exists. Please choose a different username.");
-                } else {
-                    // Add new user to the array
-                    users.push({ name, username, password });
-                    alert("You have successfully signed up!");
-                    console.log("Name is: " + name);
-                    console.log("Username is: " + username);
-                    console.log("Password is: " + password);
-                }
-            } else {
-                alert("Please fill in all fields!");
-            }
+        <form id="signupForm">
+            <label>Name</label>
+            <input type="text" id="txt_Name"
+                   placeholder="Enter your full name" required>
+
+            <label>Username</label>
+            <input type="text" id="txt_Username"
+                   placeholder="Create a username" required>
+
+            <label>Password</label>
+            <input type="password" id="txt_Password"
+                   placeholder="Create a password" required>
+
+            <label class="show-password">
+                <input type="checkbox" id="showSignup">
+                Show password
+            </label>
+
+            <button type="submit">SIGN UP</button>
+        </form>
+
+        <p class="message">Already have an account? <span>Log in here!</span></p>
+    </div>
+
+
+    <!-- LOGIN FORM -->
+    <div class="card">
+        <h2>Welcome Back!</h2>
+        <p class="subtitle">Log in to your account.</p>
+
+        <form id="loginForm">
+            <label>Username</label>
+            <input type="text" id="txt_login_username"
+                   placeholder="Enter your username" required>
+
+            <label>Password</label>
+            <input type="password" id="txt_login_password"
+                   placeholder="Enter your password" required>
+
+            <label class="show-password">
+                <input type="checkbox" id="showLogin">
+                Show password
+            </label>
+
+            <button type="submit">LOG IN</button>
+        </form>
+
+        <p class="message">Welcome! Please enter your account details.</p>
+    </div>
+
+</div>
+
+<script>
+    let users = [];
+
+    // SIGN UP FUNCTION
+    document.getElementById("signupForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const name = document.getElementById("txt_Name").value.trim();
+        const username = document.getElementById("txt_Username").value.trim();
+        const password = document.getElementById("txt_Password").value;
+
+        if (name === "" || username === "" || password === "") {
+            alert("Please fill in all fields!");
+            return;
         }
 
-        function login() {
-            const username = document.getElementById("txt_login_username").value;
-            const password = document.getElementById("txt_login_password").value;
+        const existingUser = users.find(
+            user => user.username.toLowerCase() === username.toLowerCase()
+        );
 
-            if (username !== "" && password !== "") {
-                // Check if the user exists and the password matches
-                const user = users.find(user => user.username === username && user.password === password);
-                if (user) {
-                    alert("Login successful! Welcome, " + user.name);
-                } else {
-                    alert("Incorrect username or password. Please try again.");
-                }
-            } else {
-                alert("Please fill in all fields!");
-            }
+        if (existingUser) {
+            alert("Username already exists. Please choose another username.");
+            return;
         }
-    </script>
+
+        users.push({ name, username, password });
+
+        alert("You have successfully signed up!");
+
+        document.getElementById("signupForm").reset();
+    });
+
+
+    // LOGIN FUNCTION
+    document.getElementById("loginForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const username = document.getElementById("txt_login_username").value.trim();
+        const password = document.getElementById("txt_login_password").value;
+
+        const user = users.find(
+            user => user.username.toLowerCase() === username.toLowerCase()
+            && user.password === password
+        );
+
+        if (user) {
+            alert("Login successful! Welcome, " + user.name + "!");
+            document.getElementById("loginForm").reset();
+        } else {
+            alert("Incorrect username or password. Please try again.");
+        }
+    });
+
+
+    // SHOW/HIDE SIGNUP PASSWORD
+    document.getElementById("showSignup").addEventListener("change", function() {
+        document.getElementById("txt_Password").type =
+            this.checked ? "text" : "password";
+    });
+
+
+    // SHOW/HIDE LOGIN PASSWORD
+    document.getElementById("showLogin").addEventListener("change", function() {
+        document.getElementById("txt_login_password").type =
+            this.checked ? "text" : "password";
+    });
+
+</script>
+
 </body>
 </html>
